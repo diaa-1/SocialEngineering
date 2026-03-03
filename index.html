@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هاكر ?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #0a0a0a;
+            font-family: 'Share Tech Mono', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Matrix rain effect */
+        .matrix-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, #0a0a0a 100%);
+            z-index: 0;
+        }
+        
+        .matrix-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, 
+                    rgba(0, 255, 0, 0.03) 0px, 
+                    transparent 1px,
+                    transparent 2px);
+            pointer-events: none;
+            animation: matrix 20s linear infinite;
+        }
+        
+        @keyframes matrix {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 20px; }
+        }
+        
+        /* Glitch effect */
+        .glitch-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .glitch {
+            font-size: 4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 
+                0.05em 0 0 rgba(255, 0, 0, 0.75),
+                -0.05em -0.025em 0 rgba(0, 255, 0, 0.75),
+                0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            animation: glitch 500ms infinite;
+            display: inline-block;
+            color: #00ff00;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px #00ff00);
+        }
+        
+        .glitch span {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            animation: glitch-top 1s linear infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+            -webkit-clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+        }
+        
+        .glitch::after {
+            animation: glitch-bottom 1.5s linear infinite;
+            clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+            -webkit-clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+        }
+        
+        @keyframes glitch-top {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        @keyframes glitch-bottom {
+            0% { transform: translate(0); }
+            20% { transform: translate(2px, -2px); }
+            40% { transform: translate(2px, 2px); }
+            60% { transform: translate(-2px, -2px); }
+            80% { transform: translate(-2px, 2px); }
+            100% { transform: translate(0); }
+        }
+        
+        /* Terminal box */
+        .terminal {
+            background: rgba(0, 20, 0, 0.9);
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            padding: 30px 50px;
+            display: inline-block;
+            position: relative;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 0, 0.3),
+                inset 0 0 20px rgba(0, 255, 0, 0.2);
+            backdrop-filter: blur(2px);
+            animation: flicker 3s infinite;
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 1; }
+            3% { opacity: 0.9; }
+            6% { opacity: 1; }
+            7% { opacity: 0.9; }
+            8% { opacity: 1; }
+            9% { opacity: 0.95; }
+            10% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+        
+        .terminal::before {
+            content: ">";
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #00ff00;
+            font-size: 2rem;
+            animation: blink 1s infinite;
+            opacity: 0.5;
+        }
+        
+        .terminal::after {
+            content: "";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 40px;
+            background: #00ff00;
+            animation: blink 1s step-end infinite;
+            box-shadow: 0 0 10px #00ff00;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* Question text */
+        .question {
+            font-size: 2.5rem;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            margin: 0;
+            font-family: 'Share Tech Mono', monospace;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 3px;
+        }
+        
+        /* Binary rain */
+        .binary-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+        }
+        
+        .binary-rain span {
+            position: absolute;
+            color: #00ff00;
+            font-size: 20px;
+            animation: rain linear infinite;
+            white-space: nowrap;
+        }
+        
+        @keyframes rain {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+        
+        /* Scanning line */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 0, 0.2);
+            animation: scan 4s linear infinite;
+            z-index: 3;
+            pointer-events: none;
+        }
+        
+        @keyframes scan {
+            0% { top: -10px; }
+            100% { top: 110vh; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .question {
+                font-size: 1.5rem;
+            }
+            .terminal {
+                padding: 20px 30px;
+            }
+            .glitch {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Warning sign */
+        .warning {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #00ff00;
+            font-size: 14px;
+            opacity: 0.5;
+            z-index: 2;
+            animation: blink 2s infinite;
+        }
+        
+        .status {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: #00ff00;
+            font-size: 14px;
+            opacity: 0.5;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix background -->
+    <div class="matrix-bg"></div>
+    
+    <!-- Binary rain effect -->
+    <div class="binary-rain" id="binaryRain"></div>
+    
+    <!-- Scan line -->
+    <div class="scan-line"></div>
+    
+    <!-- Warning signs -->
+    <div class="warning">⚠️ SYSTEM ACCESS DETECTED ⚠️</div>
+    <div class="status">> CONNECTION SECURE | ELITE MODE</div>
+    
+    <!-- Main content -->
+    <div class="glitch-container">
+        <div class="terminal">
+            <h1 class="question" dir="rtl">حد قالك تفتح اللينك ؟</h1>
+        </div>
+    </div>
+    
+    <script>
+        // Create binary rain effect
+        function createBinaryRain() {
+            const container = document.getElementById('binaryRain');
+            const chars = ['0', '1', '0', '1', '1', '0', '1', '0', '░', '▒', '▓', '█'];
+            
+            for (let i = 0; i < 100; i++) {
+                const span = document.createElement('span');
+                const left = Math.random() * 100;
+                const duration = 5 + Math.random() * 10;
+                const delay = Math.random() * 5;
+                
+                span.style.left = left + '%';
+                span.style.animationDuration = duration + 's';
+                span.style.animationDelay = delay + 's';
+                span.style.fontSize = (10 + Math.random() * 20) + 'px';
+                
+                // Generate random binary string
+                let text = '';
+                for (let j = 0; j < 20; j++) {
+                    text += chars[Math.floor(Math.random() * chars.length)];
+                }
+                span.textContent = text;
+                
+                container.appendChild(span);
+            }
+        }
+        
+        createBinaryRain();
+        
+        // Add more interactive glitch on click
+        document.querySelector('.terminal').addEventListener('click', function() {
+            this.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 100);
+            
+            // Create glitch effect
+            document.body.style.animation = 'none';
+            document.body.offsetHeight;
+            document.body.style.animation = 'flicker 0.1s infinite';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 200);
+        });
+        
+        // Random glitch intervals
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                document.querySelector('.glitch').style.animation = 'glitch 100ms infinite';
+                setTimeout(() => {
+                    document.querySelector('.glitch').style.animation = 'glitch 500ms infinite';
+                }, 200);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
